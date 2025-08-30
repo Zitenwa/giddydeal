@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Giddy Deals',
+  title: 'giddydeal',
   description: 'AI-powered deals and reservations platform.',
 };
 

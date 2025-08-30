@@ -10,7 +10,7 @@ export function AppHeader() {
       <div className="container flex h-16 max-w-7xl items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Sparkles className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold">GiddyGo</span>
+          <span className="font-headline text-xl font-bold">giddydeal</span>
         </Link>
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

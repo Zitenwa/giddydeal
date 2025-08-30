@@ -126,7 +126,7 @@ export default function DashboardPage() {
                 <Card className="rounded-2xl shadow-lg">
                     <CardHeader>
                         <CardTitle>Add New Deal</CardTitle>
-                        <CardDescription>Create a new promotion for customers on Giddy Deals.</CardDescription>
+                        <CardDescription>Create a new promotion for customers on giddydeal.</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Form {...form}>
