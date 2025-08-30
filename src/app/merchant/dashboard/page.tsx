@@ -1,9 +1,18 @@
+
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 import { DollarSign, ShoppingCart, Users } from "lucide-react";
 
 const reservations = [
@@ -13,7 +22,38 @@ const reservations = [
   { deal: 'Movie Night for Two', user: 'David', status: 'Cancelled', date: '2023-10-25 20:00' },
 ];
 
+const dealFormSchema = z.object({
+  dealName: z.string().min(5, {
+    message: "Deal name must be at least 5 characters.",
+  }),
+  description: z.string().min(10, {
+    message: "Description must be at least 10 characters.",
+  }),
+  price: z.coerce.number().positive({ message: "Price must be a positive number."}),
+  discount: z.coerce.number().int().min(1, { message: "Discount must be at least 1."}).max(100, { message: "Discount cannot exceed 100."}),
+});
+
 export default function DashboardPage() {
+    const { toast } = useToast();
+    const form = useForm<z.infer<typeof dealFormSchema>>({
+        resolver: zodResolver(dealFormSchema),
+        defaultValues: {
+            dealName: "",
+            description: "",
+            price: undefined,
+            discount: undefined,
+        },
+    });
+
+    function onSubmit(values: z.infer<typeof dealFormSchema>) {
+        console.log(values);
+        toast({
+            title: "Deal Created!",
+            description: "Your new deal has been successfully created.",
+        });
+        form.reset();
+    }
+
   return (
     <div className="container mx-auto">
         <h1 className="font-headline text-3xl font-bold tracking-tight mb-6">Merchant Dashboard</h1>
@@ -88,14 +128,66 @@ export default function DashboardPage() {
                         <CardTitle>Add New Deal</CardTitle>
                         <CardDescription>Create a new promotion for customers on Giddy Deals.</CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-4">
-                        <Input placeholder="Deal Name (e.g., 2-for-1 Appetizers)" />
-                        <Textarea placeholder="Full Description" />
-                        <div className="flex gap-4">
-                           <Input type="number" placeholder="Price ($)" />
-                           <Input type="number" placeholder="Discount (%)" />
-                        </div>
-                        <Button className="w-full font-bold">Create Deal</Button>
+                    <CardContent>
+                        <Form {...form}>
+                            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                                <FormField
+                                control={form.control}
+                                name="dealName"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>Deal Name</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="e.g., 2-for-1 Appetizers" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                                <FormField
+                                control={form.control}
+                                name="description"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>Description</FormLabel>
+                                    <FormControl>
+                                        <Textarea placeholder="Full description of the deal" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                                <div className="flex gap-4">
+                                     <FormField
+                                        control={form.control}
+                                        name="price"
+                                        render={({ field }) => (
+                                            <FormItem className="w-1/2">
+                                            <FormLabel>Price ($)</FormLabel>
+                                            <FormControl>
+                                                <Input type="number" placeholder="25.00" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                     <FormField
+                                        control={form.control}
+                                        name="discount"
+                                        render={({ field }) => (
+                                            <FormItem className="w-1/2">
+                                            <FormLabel>Discount (%)</FormLabel>
+                                            <FormControl>
+                                                <Input type="number" placeholder="50" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                </div>
+                                <Button type="submit" className="w-full font-bold">Create Deal</Button>
+                            </form>
+                        </Form>
                     </CardContent>
                 </Card>
             </div>
