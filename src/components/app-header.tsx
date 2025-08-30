@@ -18,7 +18,7 @@ export function AppHeader() {
         </div>
         <nav className="ml-4 flex items-center space-x-2">
           <Button variant="ghost" asChild className="hidden sm:inline-flex rounded-full">
-            <Link href="/merchant/dashboard">For Merchants</Link>
+            <Link href="/merchant/login">For Merchants</Link>
           </Button>
           <Button asChild className="rounded-full">
             <Link href="/onboarding">Sign Up</Link>
