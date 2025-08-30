@@ -1,7 +1,7 @@
 export type Deal = {
   id: string;
   merchantName: string;
-  category: 'Food' | 'Entertainment' | 'Shopping' | 'Wellness';
+  category: 'Food' | 'Entertainment' | 'Shopping' | 'Wellness' | 'Travel';
   title: string;
   price: number;
   discount: number;
